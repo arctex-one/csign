@@ -93,6 +93,7 @@ func (s *HandoffService) Prepare(ctx context.Context, selection v1.CustodySelect
 		}
 		return receipt(existing), nil
 	}
+	//nolint:staticcheck // Custody transfer v1 requires X25519 for interoperability with deployed receivers.
 	identity, err := age.GenerateX25519Identity()
 	if err != nil {
 		return v1.CustodyReceipt{}, err
@@ -107,6 +108,7 @@ func (s *HandoffService) Export(ctx context.Context, req v1.CustodyExportRequest
 	if err := validateSelection(req.Selection); err != nil {
 		return v1.CustodyExportResponse{}, err
 	}
+	//nolint:staticcheck // Custody transfer v1 accepts the X25519 recipients issued by existing receivers.
 	recipient, err := age.ParseX25519Recipient(req.Recipient)
 	if err != nil {
 		return v1.CustodyExportResponse{}, invalidTransfer()

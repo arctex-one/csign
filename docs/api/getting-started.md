@@ -22,13 +22,13 @@ curl \
   "${VAULT_ADDR}/v1/chain-signer/v1/version"
 ```
 
-Abridged v2.1.3 example response body (the route, operation, and protocol catalogs below show selected entries):
+Abridged v2.1.4 example response body (the route, operation, and protocol catalogs below show selected entries):
 
 ```json
 {
   "data": {
     "api_version": "v1",
-    "build_version": "v2.1.3",
+    "build_version": "v2.1.4",
     "supported_routes": [
       "v1/evm/contracts/eip1559/sign",
       "v1/evm/eip712/sign",

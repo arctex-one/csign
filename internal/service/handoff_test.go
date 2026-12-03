@@ -276,9 +276,11 @@ func TestHandoffRejectsInvalidEncryptedBundles(t *testing.T) {
 				if mode == "trailing" {
 					raw = append(raw, []byte(" {}")...)
 				}
+				//nolint:staticcheck // Exercise the X25519 recipient contract used by custody transfer v1.
 				recipient, err := age.ParseX25519Recipient(state.Recipient.Public)
 				require.NoError(t, err)
 				if mode == "wrong-key" {
+					//nolint:staticcheck // Test a mismatched key of the same type as deployed custody receivers.
 					other, err := age.GenerateX25519Identity()
 					require.NoError(t, err)
 					recipient = other.Recipient()

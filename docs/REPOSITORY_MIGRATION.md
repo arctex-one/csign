@@ -14,12 +14,12 @@ git fetch origin --tags
 To check out the published release in a new directory:
 
 ```bash
-git clone --branch v2.1.3 https://github.com/arctex-one/csign.git
+git clone --branch v2.1.4 https://github.com/arctex-one/csign.git
 cd csign
 make build
 ```
 
-This builds `dist/chain-signer-plugin`. The build requires Go 1.27.1 or newer and `make`.
+This builds `dist/chain-signer-plugin`. The build requires Go 1.27.4 or newer and `make`.
 
 ## Migrate a Go consumer
 
@@ -37,7 +37,7 @@ Remove the previous CSign requirement and any old-path replacement from `go.mod`
 ```bash
 go mod edit -droprequire=github.com/lazysteff/csign/v2
 go mod edit -dropreplace=github.com/lazysteff/csign/v2
-go get github.com/arctex-one/csign/v2@v2.1.3
+go get github.com/arctex-one/csign/v2@v2.1.4
 go mod tidy
 go test ./...
 ```
@@ -50,14 +50,14 @@ Verify the resolved dependency:
 go list -m -json github.com/arctex-one/csign/v2
 ```
 
-For the published release, expect `Path` to be `github.com/arctex-one/csign/v2`, `Version` to be `v2.1.3`, and no `Replace` field. Remove any local replacement before checking published module consumption.
+For the published release, expect `Path` to be `github.com/arctex-one/csign/v2`, `Version` to be `v2.1.4`, and no `Replace` field. Remove any local replacement before checking published module consumption.
 
 ## Release artifacts and version history
 
-Download the plugin, `chain-signer-plugin.sha256`, and `version.txt` from [the v2.1.3 release](https://github.com/arctex-one/csign/releases/tag/v2.1.3). Verify the checksum before registering the binary with Vault. To build the plugin from the published Go module inside a consumer module instead:
+Download the plugin, `chain-signer-plugin.sha256`, and `version.txt` from [the v2.1.4 release](https://github.com/arctex-one/csign/releases/tag/v2.1.4). Verify the checksum before registering the binary with Vault. To build the plugin from the published Go module inside a consumer module instead:
 
 ```bash
-go get github.com/arctex-one/csign/v2@v2.1.3
+go get github.com/arctex-one/csign/v2@v2.1.4
 go build -o chain-signer-plugin github.com/arctex-one/csign/v2/cmd/chain-signer-plugin
 ```
 

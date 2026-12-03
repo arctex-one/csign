@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.1.4 - 2026-12-03
+
+- Raise the Go build and module baseline from 1.27.1 to 1.27.4, incorporating the intervening Go security and bug fixes.
+- Update age from v1.3.2 to v1.4.0 and refresh compatible indirect dependencies, including Google Cloud libraries, PostgreSQL clients, JOSE, container clients, cryptographic support libraries, and Go extended packages.
+- Update the release workflow to `actions/setup-go` v7.1.0 and align installation, build, and API version examples with this release.
+- Preserve the Vault metrics compatibility exclusions required by Vault SDK v0.26.0.
+- Retain custody-transfer v1 X25519 interoperability with existing receivers, with narrowly scoped lint annotations for age v1.4.0 deprecations.
+
+There are no HTTP API or signing-policy changes in this release.
+
 ## v2.1.3 - 2026-11-02
 
 - Move the canonical Go module and all source, test, client-example, and release-check imports to `github.com/arctex-one/csign/v2` after the repository transfer to `arctex-one`.

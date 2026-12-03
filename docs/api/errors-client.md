@@ -7,7 +7,7 @@
 The client is published from [arctex-one/csign](https://github.com/arctex-one/csign) as part of the `github.com/arctex-one/csign/v2` module. Install v2.1.3 or later; v2.1.3 is the first release declaring this namespace:
 
 ```bash
-go get github.com/arctex-one/csign/v2@v2.1.3
+go get github.com/arctex-one/csign/v2@v2.1.4
 ```
 
 Import the public API contracts and client using the canonical paths:

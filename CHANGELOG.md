@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.5 - 2026-12-25
+
+- Update go-ethereum from v1.17.10 to v1.17.12.
+- Refresh indirect dependencies, including Go's extended libraries, Google Cloud clients, OpenTelemetry, gRPC, pgx, and Moby.
+- Raise the minimum Go version from 1.27.4 to 1.27.5 and update the release workflow to use golangci-lint v2.16.0.
+
+The HTTP API, signing policies, custody transfer format, and storage schema are unchanged.
+
 ## v2.1.4 - 2026-12-03
 
 - Raise the Go build and module baseline from 1.27.1 to 1.27.4, incorporating the intervening Go security and bug fixes.
